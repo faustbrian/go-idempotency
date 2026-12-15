@@ -272,7 +272,7 @@
         ],
         "supported_protocols": [
           "hmac-sha-2",
-          "http-idempotency-key-draft-07",
+          "http-idempotency-key-draft-09",
           "json-rpc-2-0",
           "rfc-8785-jcs"
         ],
@@ -325,7 +325,7 @@
       "specifications": [
         "RFC 8785 JSON Canonicalization Scheme",
         "JSON-RPC 2.0 Specification",
-        "draft-ietf-httpapi-idempotency-key-header-07",
+        "draft-ietf-httpapi-idempotency-key-header-09",
         "RFC 9110 HTTP Semantics",
         "RFC 8259 JSON",
         "RFC 6234 SHA Algorithms",

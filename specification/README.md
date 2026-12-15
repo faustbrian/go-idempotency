@@ -29,7 +29,7 @@ observable evidence; the machine-complete bindings are in
 - JSON-RPC evidence covers the package's per-invocation durable projection. It
   does not claim full request parsing, notification suppression, batch assembly,
   transport IDs, or server interoperability.
-- The HTTP adapter is compared with draft-07 but does not claim full draft
+- The HTTP adapter is compared with draft-09 but does not claim full draft
   conformance: structured-field parsing and the recommended 422 mapping are not
   implemented by the stable v1 profile.
 - Durable ownership, expiry, crash recovery, and fencing are package policy.

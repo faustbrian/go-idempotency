@@ -23,6 +23,17 @@ public API reaches its first stable version.
 - Name every outcome, state and reason in the store and codec switches, so
   a new value fails lint instead of silently taking a default branch.
 
+### Documentation
+
+- Review the monitored specification authorities on 2026-12-15 and pin the
+  Idempotency-Key comparison to draft-ietf-httpapi-idempotency-key-header-09.
+  Draft-09 and the new RFC 9110 and RFC 8259 errata entries are
+  behavior-neutral for this package; see
+  [upstream reviews](specification/upstream-reviews.md).
+- IDEMPOTENCY-DEC-010 sha256:c2ea3f235f1755b17c3e0ffbd2a6916238e67c4de60118f16b26cef5b4714838
+- IDEMPOTENCY-DEC-011 sha256:4478fbf20d13669c0442a110c377ccb75546e28d4427e042588fe9bfda53cc4c
+- IDEMPOTENCY-DEC-013 sha256:74d6791186f8496e0bc7d79222b76685477b9c9deb2b95e193b88c1be1960233
+
 ## 3.0.0 - 2026-10-22
 
 ### Changed
