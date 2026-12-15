@@ -358,7 +358,7 @@ evidence, and history review.
 - **Upstream status:** The source is an expiring Internet-Draft and its Datatracker publication is monitored. Draft-09 (2026-11-21) moved the field to RFC 9651 with the same String item and clarified that keys are opaque and compared exactly unless the resource defines uniqueness; the 2026-12-15 review found this behavior-neutral because Key already scopes and compares the exact value.
 - **Reconsider when:** The draft becomes an RFC or a new major version adopts structured-field parsing.
 - **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.txt
-- **Credible interpretation:** Parse RFC 8941 in middleware
+- **Credible interpretation:** Parse RFC 9651 in middleware
 - **Credible interpretation:** Accept any nonempty trimmed value
 - **Credible interpretation:** Require the application Key callback to construct a bounded five-part identity
 - **Executable evidence:** TestMiddlewareRequiresIdempotencyKey

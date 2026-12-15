@@ -30,7 +30,7 @@ public API reaches its first stable version.
   Draft-09 and the new RFC 9110 and RFC 8259 errata entries are
   behavior-neutral for this package; see
   [upstream reviews](specification/upstream-reviews.md).
-- IDEMPOTENCY-DEC-010 sha256:33ee4062fd50000b43d9ea44ff7bc4f57c6a3558ea1338b235cf4c01f0b72767
+- IDEMPOTENCY-DEC-010 sha256:c2ea3f235f1755b17c3e0ffbd2a6916238e67c4de60118f16b26cef5b4714838
 - IDEMPOTENCY-DEC-011 sha256:4478fbf20d13669c0442a110c377ccb75546e28d4427e042588fe9bfda53cc4c
 - IDEMPOTENCY-DEC-013 sha256:74d6791186f8496e0bc7d79222b76685477b9c9deb2b95e193b88c1be1960233
 
