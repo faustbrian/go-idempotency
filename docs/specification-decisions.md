@@ -342,22 +342,22 @@ evidence, and history review.
 - **Owner:** idempotency maintainers
 - **Classification:** interoperability policy
 - **Decision scope:** transport-specific
-- **Specification:** draft-ietf-httpapi-idempotency-key-header-07
-- **Version:** draft-07 2025-10-15
-- **Source authority:** idempotency-key-07-source
+- **Specification:** draft-ietf-httpapi-idempotency-key-header-09
+- **Version:** draft-09 2026-11-21
+- **Source authority:** idempotency-key-09-source
 - **Section:** 2.1, 2.2, and 2.5
 - **Requirement strength:** not specified
 - **Issue:** The draft defines an Item Structured Header string, while the package historically accepts one trimmed header value and delegates semantic validation and scoping.
 - **Peer behavior:** Draft-conforming HTTP peers serialize an sf-string; deployed provider profiles vary in accepted key syntax and scope.
 - **Selected behavior:** Middleware requires one nonempty trimmed Idempotency-Key value and delegates syntax plus namespace, tenant, operation, caller, and value scoping to Key.
-- **Rationale:** The stable v1 API predates draft-07 syntax and application identity cannot be inferred from the header alone.
+- **Rationale:** The stable v1 API predates draft-09 syntax and application identity cannot be inferred from the header alone.
 - **Security consequences:** Applications must reject ambiguous or inappropriately scoped values in Key.
 - **Resource consequences:** Constructed key parts are bounded by the semantic core.
-- **Compatibility consequences:** The package does not claim full draft-07 structured-field conformance.
+- **Compatibility consequences:** The package does not claim full draft-09 structured-field conformance.
 - **Wire consequences:** Header quotes and structured-field escaping are not decoded by middleware.
-- **Upstream status:** The source is an expiring Internet-Draft and its Datatracker publication is monitored.
+- **Upstream status:** The source is an expiring Internet-Draft and its Datatracker publication is monitored. Draft-09 (2026-11-21) moved the field to RFC 9651 with the same String item and clarified that keys are opaque and compared exactly unless the resource defines uniqueness; the 2026-12-15 review found this behavior-neutral because Key already scopes and compares the exact value.
 - **Reconsider when:** The draft becomes an RFC or a new major version adopts structured-field parsing.
-- **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.txt
+- **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.txt
 - **Credible interpretation:** Parse RFC 8941 in middleware
 - **Credible interpretation:** Accept any nonempty trimmed value
 - **Credible interpretation:** Require the application Key callback to construct a bounded five-part identity
@@ -376,22 +376,22 @@ evidence, and history review.
 - **Owner:** idempotency maintainers
 - **Classification:** interoperability policy
 - **Decision scope:** transport-specific
-- **Specification:** draft-ietf-httpapi-idempotency-key-header-07
-- **Version:** draft-07 2025-10-15
-- **Source authority:** idempotency-key-07-source
+- **Specification:** draft-ietf-httpapi-idempotency-key-header-09
+- **Version:** draft-09 2026-11-21
+- **Source authority:** idempotency-key-09-source
 - **Section:** 2.4, 2.6, and 2.7
 - **Requirement strength:** SHOULD
 - **Issue:** The draft recommends fingerprints and distinguishes concurrent 409 from different-payload 422, while the stable middleware exposes one conflict family.
-- **Peer behavior:** Draft-07 recommends 409 for concurrent work and 422 for key reuse with another payload.
+- **Peer behavior:** Draft-09 recommends 409 for concurrent work and 422 for key reuse with another payload.
 - **Selected behavior:** Missing or invalid identity returns 400, unavailable storage returns 503, and both in-progress and fingerprint conflict return 409 with distinct Idempotency-Outcome values.
 - **Rationale:** Stable machine-readable outcomes preserve the distinction even though v1 shares one HTTP status.
 - **Security consequences:** Storage failure cannot authorize untracked handler execution.
 - **Resource consequences:** Fingerprint generation remains application-bounded.
-- **Compatibility consequences:** The 409 conflict mapping deliberately differs from draft-07's recommended 422 payload-conflict status.
+- **Compatibility consequences:** The 409 conflict mapping deliberately differs from draft-09's recommended 422 payload-conflict status.
 - **Wire consequences:** Every response carries Idempotency-Outcome and replay adds Idempotency-Replayed true.
-- **Upstream status:** Draft-07 status guidance is recommendation strength and remains work in progress.
+- **Upstream status:** Draft-09 status guidance is recommendation strength and remains work in progress. Draft-09 (2026-11-21) adds that a fingerprint mismatch fails without returning the original result and keeps the 422 recommendation; the 2026-12-15 review found this behavior-neutral because conflicts never replay and the 409 mapping was already a recorded difference.
 - **Reconsider when:** A major transport profile adopts distinct 409 and 422 mappings.
-- **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.txt
+- **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.txt
 - **Credible interpretation:** Use 422 for fingerprint mismatch
 - **Credible interpretation:** Use 409 for every ownership conflict
 - **Credible interpretation:** Expose package outcomes and let a higher transport profile remap them
@@ -441,7 +441,7 @@ evidence, and history review.
 - **Public API:** idempotencyhttp.Middleware.Handler
 - **Documentation:** docs/specification-decisions.md
 - **Documentation:** docs/http.md
-- **Additional authoritative source:** `{"id":"idempotency-key-07-source","version":"draft-07 2025-10-15","url":"https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.txt","specifications":["draft-ietf-httpapi-idempotency-key-header-07"]}`
+- **Additional authoritative source:** `{"id":"idempotency-key-09-source","version":"draft-09 2026-11-21","url":"https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.txt","specifications":["draft-ietf-httpapi-idempotency-key-header-09"]}`
 
 ## IDEMPOTENCY-DEC-013: Durable enforcement, expiry, and fencing semantics
 
@@ -449,9 +449,9 @@ evidence, and history review.
 - **Owner:** idempotency maintainers
 - **Classification:** omission
 - **Decision scope:** application-policy
-- **Specification:** draft-ietf-httpapi-idempotency-key-header-07
-- **Version:** draft-07 2025-10-15
-- **Source authority:** idempotency-key-07-source
+- **Specification:** draft-ietf-httpapi-idempotency-key-header-09
+- **Version:** draft-09 2026-11-21
+- **Source authority:** idempotency-key-09-source
 - **Section:** 2.3, 2.5, and 2.6
 - **Requirement strength:** SHOULD
 - **Issue:** The draft assigns key lifecycle and enforcement to the resource but does not define distributed ownership, crash ambiguity, takeover, or fencing.
@@ -462,9 +462,9 @@ evidence, and history review.
 - **Resource consequences:** Leases, results, metadata, keys, retention, and cleanup are bounded.
 - **Compatibility consequences:** Process-local memory is not a multi-replica durability claim.
 - **Wire consequences:** Transport adapters project stable acquired, replayed, conflict, in-progress, terminal, and unavailable outcomes.
-- **Upstream status:** Distributed durability and fencing are package-owned additions to draft enforcement guidance.
+- **Upstream status:** Distributed durability and fencing are package-owned additions to draft enforcement guidance. Draft-09 (2026-11-21) relaxes publishing idempotency behavior from MUST to SHOULD and asks that a completed retry get a response consistent with the user's intent; the 2026-12-15 review found this behavior-neutral because replay returns the stored result.
 - **Reconsider when:** A standards profile defines equivalent crash, ownership, and fencing semantics.
-- **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.txt
+- **Authoritative URL:** https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.txt
 - **Credible interpretation:** Treat a cache hit as exactly-once execution
 - **Credible interpretation:** Let process-local leases authorize distributed side effects
 - **Credible interpretation:** Use durable acquisition outcomes, bounded leases, monotonically increasing fences, and explicit unknown results
