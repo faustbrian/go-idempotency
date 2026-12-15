@@ -6,19 +6,22 @@ public API reaches its first stable version.
 
 ## Unreleased
 
-### Fixed
-
-- The command, queue and HTTP adapters handle an unavailable Begin outcome
-  explicitly and never run the operation without durable ownership; it was
-  previously unreachable but would have fallen through to execution.
-- Name every outcome, state and reason in the store and codec switches, so
-  a new value fails lint instead of silently taking a default branch.
-
 ### Changed
 
 - Rebind the non-releasable ecosystem harness to the current published
   majors and drop its webhook scenario, whose published adapter still
   requires Idempotency v1.
+
+### Fixed
+
+- The command, queue, JSON-RPC and HTTP adapters handle an unavailable
+  Begin outcome explicitly and never run the operation without durable
+  ownership. The outcome is unreachable today, because the adapters begin
+  fail-closed and get an error first. If it had arrived, the command, queue
+  and JSON-RPC adapters would have run the operation, and HTTP would have
+  returned an empty response; HTTP now returns 503.
+- Name every outcome, state and reason in the store and codec switches, so
+  a new value fails lint instead of silently taking a default branch.
 
 ## 3.0.0 - 2026-10-22
 

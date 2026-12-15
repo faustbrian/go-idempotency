@@ -181,6 +181,11 @@ func (m *Middleware) Call(
 		}
 		return CallResult{Outcome: begin.Outcome, Response: response, Replayed: true}, nil
 	}
+	if begin.Outcome == idempotency.OutcomeUnavailable {
+		// Begin fails closed here and reports unavailability as an error
+		// above; never run the handler without durable ownership.
+		return CallResult{Outcome: begin.Outcome}, &idempotency.Error{Reason: idempotency.ReasonUnavailable}
+	}
 	defer func() {
 		if recovered := recover(); recovered != nil {
 			_ = m.release(ctx, begin.Record.Ownership())
