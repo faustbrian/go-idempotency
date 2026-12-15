@@ -122,6 +122,12 @@ func (r *Runner) Run(ctx context.Context, request Request, handler Handler) (Res
 		return Result{Outcome: begin.Outcome}, ErrConflict
 	case idempotency.OutcomeTerminalFailure:
 		return resultFromRecord(begin.Outcome, begin.Record, true), ErrTerminalFailure
+	case idempotency.OutcomeUnavailable:
+		// Begin fails closed here and reports unavailability as an error
+		// above; never run the operation without durable ownership.
+		return Result{Outcome: begin.Outcome}, &idempotency.Error{Reason: idempotency.ReasonUnavailable}
+	case idempotency.OutcomeAcquired, idempotency.OutcomeStaleOwnerTakeover:
+		// This runner owns the record and runs the operation below.
 	}
 
 	defer func() {

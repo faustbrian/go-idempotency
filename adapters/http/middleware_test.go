@@ -388,7 +388,7 @@ func TestMiddlewareReleasesOwnershipWhenHandlerPanics(t *testing.T) {
 			t.Fatalf("Inspect() = %#v, %v", record, err)
 		}
 	}()
-	request := httptest.NewRequest(http.MethodPost, "/widgets", nil).WithContext(ctx)
+	request := httptest.NewRequestWithContext(ctx, http.MethodPost, "/widgets", nil)
 	request.Header.Set("Idempotency-Key", "panic-key")
 	request.Header.Set("X-Payload", "payload")
 	handler.ServeHTTP(httptest.NewRecorder(), request)
@@ -597,7 +597,7 @@ func fixture(t *testing.T, limit int) (*idempotencyhttp.Middleware, *memory.Stor
 }
 
 func perform(handler http.Handler, key, payload string) *httptest.ResponseRecorder {
-	request := httptest.NewRequest(http.MethodPost, "/widgets", nil)
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/widgets", nil)
 	if key != "" {
 		request.Header.Set("Idempotency-Key", key)
 	}

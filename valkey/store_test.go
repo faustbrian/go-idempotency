@@ -206,33 +206,38 @@ func TestStoreRoutesEveryRecordOperation(t *testing.T) {
 	t.Parallel()
 
 	want := testRecord(t)
-	operations := map[operation]func(*Store) (idempotency.Record, error){
-		operationInspect: func(store *Store) (idempotency.Record, error) {
+	// Acquire returns an AcquireResult and is routed by its own test.
+	operations := []struct {
+		operation operation
+		execute   func(*Store) (idempotency.Record, error)
+	}{
+		{operationInspect, func(store *Store) (idempotency.Record, error) {
 			return store.Inspect(context.Background(), want.Key)
-		},
-		operationHeartbeat: func(store *Store) (idempotency.Record, error) {
+		}},
+		{operationHeartbeat, func(store *Store) (idempotency.Record, error) {
 			return store.Heartbeat(context.Background(), idempotency.HeartbeatRequest{
 				Ownership: want.Ownership(), Lease: time.Minute,
 			})
-		},
-		operationComplete: func(store *Store) (idempotency.Record, error) {
+		}},
+		{operationComplete, func(store *Store) (idempotency.Record, error) {
 			return store.Complete(context.Background(), idempotency.CompleteRequest{
 				Ownership: want.Ownership(), Result: want.Result, Metadata: want.Metadata,
 			})
-		},
-		operationFail: func(store *Store) (idempotency.Record, error) {
+		}},
+		{operationFail, func(store *Store) (idempotency.Record, error) {
 			return store.Fail(context.Background(), idempotency.FailRequest{
 				Ownership: want.Ownership(), Result: want.Result, Metadata: want.Metadata,
 			})
-		},
-		operationRelease: func(store *Store) (idempotency.Record, error) {
+		}},
+		{operationRelease, func(store *Store) (idempotency.Record, error) {
 			return store.Release(context.Background(), want.Ownership())
-		},
-		operationExpire: func(store *Store) (idempotency.Record, error) {
+		}},
+		{operationExpire, func(store *Store) (idempotency.Record, error) {
 			return store.Expire(context.Background(), want.Key)
-		},
+		}},
 	}
-	for expected, execute := range operations {
+	for _, test := range operations {
+		expected, execute := test.operation, test.execute
 		t.Run(string(expected), func(t *testing.T) {
 			t.Parallel()
 			executor := &stubExecutor{reply: recordReply(t, want)}

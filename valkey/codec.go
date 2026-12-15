@@ -360,6 +360,8 @@ func validOutcome(outcome idempotency.Outcome) bool {
 		idempotency.OutcomeStaleOwnerTakeover,
 		idempotency.OutcomeTerminalFailure:
 		return true
+	case idempotency.OutcomeUnavailable:
+		return false
 	default:
 		return false
 	}

@@ -150,15 +150,20 @@ func TestNativeExecutorRejectsUnknownOperation(t *testing.T) {
 func TestLeaseMutationScriptsReadValkeyClock(t *testing.T) {
 	t.Parallel()
 
-	scripts := map[operation]string{
-		operationAcquire:   acquireScript,
-		operationHeartbeat: heartbeatScript,
-		operationComplete:  completeScript,
-		operationFail:      failScript,
-		operationRelease:   releaseScript,
-		operationExpire:    expireScript,
+	// Inspect only reads a record and has no lease mutation script.
+	scripts := []struct {
+		operation operation
+		script    string
+	}{
+		{operationAcquire, acquireScript},
+		{operationHeartbeat, heartbeatScript},
+		{operationComplete, completeScript},
+		{operationFail, failScript},
+		{operationRelease, releaseScript},
+		{operationExpire, expireScript},
 	}
-	for operation, script := range scripts {
+	for _, test := range scripts {
+		operation, script := test.operation, test.script
 		if !strings.Contains(script, "redis.call('TIME')") {
 			t.Fatalf("%s script does not read authoritative Valkey time", operation)
 		}

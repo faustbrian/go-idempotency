@@ -59,6 +59,10 @@ func TestConcurrentAcquireElectsOneOwner(t *testing.T) {
 			}
 		case idempotency.OutcomeInProgress:
 			inProgress++
+		case idempotency.OutcomeReplayed, idempotency.OutcomeConflict,
+			idempotency.OutcomeUnavailable, idempotency.OutcomeStaleOwnerTakeover,
+			idempotency.OutcomeTerminalFailure:
+			t.Fatalf("Acquire() outcome = %q", result.Outcome)
 		default:
 			t.Fatalf("Acquire() outcome = %q", result.Outcome)
 		}

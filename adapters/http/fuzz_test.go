@@ -63,7 +63,7 @@ func FuzzMalformedReplayFailsClosed(f *testing.F) {
 		handler := middleware.Handler(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
 			t.Fatal("handler executed for replay")
 		}))
-		request := httptest.NewRequest(http.MethodPost, "/widgets", nil)
+		request := httptest.NewRequestWithContext(context.Background(), http.MethodPost, "/widgets", nil)
 		request.Header.Set(idempotencyhttp.HeaderKey, "key")
 		handler.ServeHTTP(httptest.NewRecorder(), request)
 	})

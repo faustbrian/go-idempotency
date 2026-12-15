@@ -106,6 +106,8 @@ func (s *Store) Acquire(ctx context.Context, request idempotency.AcquireRequest)
 			if now.Before(record.LeaseExpiresAt) {
 				return result(idempotency.OutcomeInProgress, record), nil
 			}
+		case idempotency.StateExpired, idempotency.StateAbandoned:
+			// Expired and abandoned records are reacquired below.
 		}
 	}
 	if !exists && len(s.records) >= s.maxRecords {
