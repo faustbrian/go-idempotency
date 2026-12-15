@@ -6,6 +6,8 @@ public API reaches its first stable version.
 
 ## Unreleased
 
+## 3.0.1 - 2026-12-15
+
 ### Changed
 
 - Rebind the non-releasable ecosystem harness to the current published
