@@ -92,6 +92,8 @@ func (s *Store) Acquire(
 					result = acquireResult(idempotency.OutcomeInProgress, *current)
 					return idempotency.Record{}, time.Time{}, false, nil
 				}
+			case idempotency.StateExpired, idempotency.StateAbandoned:
+				// Expired and abandoned records are reacquired below.
 			}
 		}
 
@@ -309,6 +311,9 @@ func (s *Store) updateCurrent(
 		switch next.State {
 		case idempotency.StateRunning:
 			purgeAt = next.LeaseExpiresAt.Add(s.retention)
+		case idempotency.StateAcquired, idempotency.StateCompleted, idempotency.StateFailed,
+			idempotency.StateExpired, idempotency.StateAbandoned:
+			// Other states are purged one retention period after now.
 		}
 		return next, purgeAt, true, nil
 	})
@@ -340,6 +345,9 @@ func currentRecord(
 	}
 	switch current.State {
 	case idempotency.StateAcquired, idempotency.StateRunning:
+	case idempotency.StateCompleted, idempotency.StateFailed,
+		idempotency.StateExpired, idempotency.StateAbandoned:
+		return idempotency.Record{}, transitionError(current.State)
 	default:
 		return idempotency.Record{}, transitionError(current.State)
 	}

@@ -6,6 +6,14 @@ public API reaches its first stable version.
 
 ## Unreleased
 
+### Fixed
+
+- The command, queue and HTTP adapters handle an unavailable Begin outcome
+  explicitly and never run the operation without durable ownership; it was
+  previously unreachable but would have fallen through to execution.
+- Name every outcome, state and reason in the store and codec switches, so
+  a new value fails lint instead of silently taking a default branch.
+
 ### Changed
 
 - Rebind the non-releasable ecosystem harness to the current published

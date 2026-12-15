@@ -19,16 +19,22 @@ func TestNewServiceRequiresAStore(t *testing.T) {
 func TestBeginMapsDurableOutcomesToExecutionDecisions(t *testing.T) {
 	t.Parallel()
 
-	tests := map[idempotency.Outcome]bool{
-		idempotency.OutcomeAcquired:           true,
-		idempotency.OutcomeStaleOwnerTakeover: true,
-		idempotency.OutcomeReplayed:           false,
-		idempotency.OutcomeInProgress:         false,
-		idempotency.OutcomeConflict:           false,
-		idempotency.OutcomeTerminalFailure:    false,
+	// OutcomeUnavailable is not durable; Begin's unavailable path has its
+	// own fail-closed tests below.
+	tests := []struct {
+		outcome idempotency.Outcome
+		execute bool
+	}{
+		{idempotency.OutcomeAcquired, true},
+		{idempotency.OutcomeStaleOwnerTakeover, true},
+		{idempotency.OutcomeReplayed, false},
+		{idempotency.OutcomeInProgress, false},
+		{idempotency.OutcomeConflict, false},
+		{idempotency.OutcomeTerminalFailure, false},
 	}
 
-	for outcome, execute := range tests {
+	for _, test := range tests {
+		outcome, execute := test.outcome, test.execute
 		t.Run(string(outcome), func(t *testing.T) {
 			t.Parallel()
 

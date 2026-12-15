@@ -66,6 +66,10 @@ func RunStoreConformance(t *testing.T, factory StoreFactory) {
 				acquired++
 			case idempotency.OutcomeInProgress:
 				inProgress++
+			case idempotency.OutcomeReplayed, idempotency.OutcomeConflict,
+				idempotency.OutcomeUnavailable, idempotency.OutcomeStaleOwnerTakeover,
+				idempotency.OutcomeTerminalFailure:
+				t.Fatalf("Acquire() outcome = %q", result.Outcome)
 			default:
 				t.Fatalf("Acquire() outcome = %q", result.Outcome)
 			}
@@ -98,6 +102,9 @@ func RunStoreConformance(t *testing.T, factory StoreFactory) {
 				}
 			case idempotency.OutcomeInProgress:
 				inProgress++
+			case idempotency.OutcomeAcquired, idempotency.OutcomeReplayed, idempotency.OutcomeConflict,
+				idempotency.OutcomeUnavailable, idempotency.OutcomeTerminalFailure:
+				t.Fatalf("takeover outcome = %q", result.value.Outcome)
 			default:
 				t.Fatalf("takeover outcome = %q", result.value.Outcome)
 			}

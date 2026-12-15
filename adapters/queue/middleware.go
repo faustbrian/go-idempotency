@@ -123,6 +123,12 @@ func (m *Middleware) Handle(ctx context.Context, message Message, handler Handle
 		return ErrConflict
 	case idempotency.OutcomeTerminalFailure:
 		return ErrTerminalFailure
+	case idempotency.OutcomeUnavailable:
+		// Begin fails closed here and reports unavailability as an error
+		// above; never handle the delivery without durable ownership.
+		return &idempotency.Error{Reason: idempotency.ReasonUnavailable}
+	case idempotency.OutcomeAcquired, idempotency.OutcomeStaleOwnerTakeover:
+		// This middleware owns the record and handles the delivery below.
 	}
 
 	defer func() {

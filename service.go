@@ -163,6 +163,8 @@ func isDurableOutcome(outcome Outcome) bool {
 	case OutcomeAcquired, OutcomeStaleOwnerTakeover, OutcomeReplayed,
 		OutcomeInProgress, OutcomeConflict, OutcomeTerminalFailure:
 		return true
+	case OutcomeUnavailable:
+		return false
 	default:
 		return false
 	}

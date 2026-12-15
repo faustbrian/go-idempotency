@@ -267,6 +267,11 @@ func decodeSemanticReply(reply []string) error {
 		idempotency.ReasonLeaseExpired, idempotency.ReasonInvalidTransition,
 		idempotency.ReasonInvalidPayload, idempotency.ReasonLimitExceeded:
 		return &idempotency.Error{Reason: reason, Field: "record"}
+	case idempotency.ReasonInvalidKey, idempotency.ReasonInvalidFingerprint,
+		idempotency.ReasonUnavailable, idempotency.ReasonInvalidConfiguration,
+		idempotency.ReasonInvalidLease, idempotency.ReasonUnsafeBackend:
+		// The scripts never report these reasons for a record.
+		return recordError(errors.New("unknown semantic reason"))
 	default:
 		return recordError(errors.New("unknown semantic reason"))
 	}

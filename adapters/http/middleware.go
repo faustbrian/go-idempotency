@@ -174,6 +174,10 @@ func (m *Middleware) serveHTTP(
 		writeOutcome(response, http.StatusConflict, begin.Outcome)
 	case idempotency.OutcomeAcquired, idempotency.OutcomeStaleOwnerTakeover:
 		m.execute(response, request, next, begin)
+	case idempotency.OutcomeUnavailable:
+		// Begin fails closed here and reports unavailability as an error
+		// above; never serve the request without durable ownership.
+		writeOutcome(response, http.StatusServiceUnavailable, begin.Outcome)
 	}
 }
 
@@ -184,12 +188,12 @@ func (m *Middleware) execute(
 	begin idempotency.BeginResult,
 ) {
 	capture := &responseCapture{header: make(http.Header), limit: m.maxResponseBytes}
-	defer func() {
+	defer func(ctx context.Context) {
 		if recovered := recover(); recovered != nil {
-			_ = m.release(request.Context(), begin.Record.Ownership())
+			_ = m.release(ctx, begin.Record.Ownership())
 			panic(recovered)
 		}
-	}()
+	}(request.Context())
 	ownedRequest := request.WithContext(idempotency.WithOwnership(
 		request.Context(), begin.Record.Ownership(),
 	))
