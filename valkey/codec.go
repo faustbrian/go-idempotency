@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 )
 
 const (

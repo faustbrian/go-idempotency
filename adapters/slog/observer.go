@@ -7,7 +7,7 @@ import (
 	"errors"
 	"log/slog"
 
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 )
 
 // ErrNilLogger reports an unusable logger configuration.

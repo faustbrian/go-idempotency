@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faustbrian/go-idempotency/v3"
-	"github.com/faustbrian/go-idempotency/v3/canonical"
+	"github.com/faustbrian/go-idempotency/v4"
+	"github.com/faustbrian/go-idempotency/v4/canonical"
 )
 
 var testLimits = canonical.Limits{

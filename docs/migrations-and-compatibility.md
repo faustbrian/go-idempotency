@@ -2,6 +2,13 @@
 
 [Documentation index](README.md) · [Repository entry](../README.md)
 
+The v4 module moves to `github.com/faustbrian/go-idempotency/v4` and changes
+the published `postgres.GoMigration` result to the `go-migrations/v5` named
+type, with the same version, name, transaction mode, SQL and checksum. Replace
+`/v3` with `/v4` in idempotency imports and `go-migrations/v4` with `/v5`
+together, and run go-migrations v5 from a dedicated `*pgxpool.Pool`; ledgers
+written by v4 runners need no alignment. Nothing else in the API changes.
+
 The v3 module changes the published `postgres.GoMigration` result to the
 `go-migrations/v4` named type and removes the v1.1 compatibility facades. V2
 stays available at its original import path; consumers must migrate the
@@ -164,8 +171,8 @@ those contracts without depending on unreleased upstream commit identities.
 `outbox/postgres.Writer` and the idempotency PostgreSQL store through their
 exact transaction method contracts.
 
-The isolated `compatibility/ecosystem` module selects the published v3
-Idempotency, v4 Migrations, v3 PostgreSQL, v2 Queue, v4 Telemetry, `log` and
+The isolated `compatibility/ecosystem` module selects v4 Idempotency, v5
+Migrations, v3 PostgreSQL, v2 Queue, v4 Telemetry, `log` and
 Outbox v2 modules together under Go 1.27 and compile-checks their public
 contracts, including the Outbox v2 PostgreSQL writer with
 `adapters/outbox.InsertAndComplete` and the published migration checksum. The

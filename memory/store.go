@@ -10,7 +10,7 @@ import (
 	"time"
 
 	clockpkg "github.com/faustbrian/go-clock"
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 )
 
 const (

@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 	valkeygo "github.com/valkey-io/valkey-go"
 )
 

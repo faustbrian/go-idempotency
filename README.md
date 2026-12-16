@@ -5,7 +5,7 @@
 [![Coverage](https://img.shields.io/badge/coverage-risk_selected-blue)](CONTRIBUTING.md#verification)
 [![Mutation](https://img.shields.io/badge/mutation-optional_local%2Fselected_scheduled-blue)](CONTRIBUTING.md#verification)
 [![Documentation](https://img.shields.io/badge/docs-checked_in_CI-blue)](docs/)
-[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-idempotency/v3.svg)](https://pkg.go.dev/github.com/faustbrian/go-idempotency/v3)
+[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-idempotency/v4.svg)](https://pkg.go.dev/github.com/faustbrian/go-idempotency/v4)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-idempotency?sort=semver)](https://github.com/faustbrian/go-idempotency/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -25,7 +25,7 @@ The public contract, deterministic memory adapter, bounded JSON
 canonicalization, PostgreSQL and Valkey adapters, buffered HTTP middleware,
 method-aware JSON-RPC middleware, queue and webhook deduplication, named command
 and import helpers, transactional `outbox` coordination, and bounded logging
-and telemetry observers are implemented. The stable `/v3` module is the
+and telemetry observers are implemented. The stable `/v4` module is the
 current major. Untagged `main` is not a supported installation. Supported
 release lines are listed in the [security policy](SECURITY.md).
 
@@ -33,19 +33,19 @@ New integrations use target-oriented packages under `adapters/`:
 
 | Concern | Canonical package |
 | --- | --- |
-| Commands and imports | `github.com/faustbrian/go-idempotency/v3/adapters/command` |
-| HTTP | `github.com/faustbrian/go-idempotency/v3/adapters/http` |
-| JSON-RPC | `github.com/faustbrian/go-idempotency/v3/adapters/jsonrpc` |
-| OpenTelemetry | `github.com/faustbrian/go-idempotency/v3/adapters/otel` |
-| Transactional outbox | `github.com/faustbrian/go-idempotency/v3/adapters/outbox` |
-| Queue consumers | `github.com/faustbrian/go-idempotency/v3/adapters/queue` |
-| Structured logging | `github.com/faustbrian/go-idempotency/v3/adapters/slog` |
-| Webhooks | `github.com/faustbrian/go-idempotency/v3/adapters/webhook` |
+| Commands and imports | `github.com/faustbrian/go-idempotency/v4/adapters/command` |
+| HTTP | `github.com/faustbrian/go-idempotency/v4/adapters/http` |
+| JSON-RPC | `github.com/faustbrian/go-idempotency/v4/adapters/jsonrpc` |
+| OpenTelemetry | `github.com/faustbrian/go-idempotency/v4/adapters/otel` |
+| Transactional outbox | `github.com/faustbrian/go-idempotency/v4/adapters/outbox` |
+| Queue consumers | `github.com/faustbrian/go-idempotency/v4/adapters/queue` |
+| Structured logging | `github.com/faustbrian/go-idempotency/v4/adapters/slog` |
+| Webhooks | `github.com/faustbrian/go-idempotency/v4/adapters/webhook` |
 
 Version 3 removed the former `idempotencycommand`, `idempotencyhttp`,
 `idempotencylog`, `idempotencyoutbox`, `idempotencyqueue`, `idempotencyrpc`,
 `idempotencytelemetry`, and `idempotencywebhook` facades; import the matching
-`adapters/*` path. `postgres.GoMigration` returns the `go-migrations/v4` type.
+`adapters/*` path. `postgres.GoMigration` returns the `go-migrations/v5` type.
 
 ## Core acquisition outcomes
 
@@ -61,10 +61,10 @@ Version 3 removed the former `idempotencycommand`, `idempotencyhttp`,
 
 ## Start in five minutes
 
-Install the published v3 module:
+Install the published v4 module:
 
 ```sh
-go get github.com/faustbrian/go-idempotency/v3
+go get github.com/faustbrian/go-idempotency/v4
 ```
 
 The [quickstart](docs/quickstart.md) demonstrates acquisition, completion, and
