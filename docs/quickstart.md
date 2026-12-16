@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [Repository entry](../README.md)
 
-Install the public `/v3` module rather than untagged `main`; select an exact
+Install the public `/v4` module rather than untagged `main`; select an exact
 published tag when pinning your application dependency:
 
 ```sh

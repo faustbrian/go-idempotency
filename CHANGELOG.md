@@ -17,6 +17,11 @@ public API reaches its first stable version.
   `github.com/faustbrian/go-migrations/v4` with `/v5` in imports, and build the
   go-migrations backend from a dedicated `*pgxpool.Pool`. No other API
   changes.
+- v3 and v4 clients read and write the same PostgreSQL and Valkey records with
+  the same schema and encoding, so they can run side by side during a rolling
+  upgrade.
+- Raise the minimum `golang.org/x/sys` to v0.51.0 and `golang.org/x/text` to
+  v0.45.0, as go-migrations v5 requires.
 
 ## 3.0.1 - 2026-12-16
 

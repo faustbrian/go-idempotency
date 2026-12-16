@@ -1,7 +1,7 @@
 # Compatibility Policy
 
 The root module follows semantic versioning with root `v<version>` tags. Its
-v3 API uses the `/v3` module and import suffix without a version-specific
+v4 API uses the `/v4` module and import suffix without a version-specific
 source directory. The nested ecosystem module is an independent, non-releasable
 compatibility harness and retains its own module path.
 

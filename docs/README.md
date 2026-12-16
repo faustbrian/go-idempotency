@@ -39,8 +39,8 @@
 - [Contribution guide](../CONTRIBUTING.md)
 - [Changelog](../CHANGELOG.md)
 
-Earlier majors remain at their original module paths. This source is the v3
-API at `/v3`; install a published v3 tag, because untagged `main` is not a
+Earlier majors remain at their original module paths. This source is the v4
+API at `/v4`; install a published v4 tag, because untagged `main` is not a
 supported installation. Read the state machine and
 crash semantics before adopting an adapter or integration; a quickstart alone
 is not a correctness specification.

@@ -13,8 +13,8 @@ idempotency contract's explicit fencing and unknown-outcome boundaries.
 
 The compile-checked recipe in `contracts_test.go` is the integration boundary
 for a PostgreSQL service. `go-postgres` owns pool construction and bounded
-transaction cleanup; the published v4 `go-migrations` applies each module's
-migrations before serving traffic; the published v3 `go-idempotency/postgres`
+transaction cleanup; the v5 `go-migrations` applies each module's
+migrations before serving traffic; the v4 `go-idempotency/postgres`
 owns idempotency records; and the published Outbox v2
 `go-transactional-outbox/v2/postgres` owns outbox
 persistence. A request acquires
@@ -24,12 +24,12 @@ The application owns the transaction and must roll back on every error. A
 separate outbox relay publishes committed envelopes at least once; no remote
 broker or HTTP call is part of the PostgreSQL transaction.
 
-The harness selects the published v3 Idempotency, v4 Migrations, v3
+The harness selects v4 Idempotency, v5 Migrations, v3
 PostgreSQL, v2 Queue, v4 Telemetry and Outbox v2.1.0 modules. It asserts the
 Outbox envelope writer contract against the idempotency outbox adapter and
 pins the published migration checksum. The webhook replay scenario was
 removed: the published Webhook v3 adapter still binds Idempotency v1, so it
-cannot share this graph until Webhook adopts Idempotency v3.
+cannot share this graph until Webhook adopts Idempotency v4.
 This internal harness change does not release a new Idempotency module.
 
 From the repository root, `make check` runs bounded checks across both catalog

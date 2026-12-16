@@ -25,7 +25,7 @@ The public contract, deterministic memory adapter, bounded JSON
 canonicalization, PostgreSQL and Valkey adapters, buffered HTTP middleware,
 method-aware JSON-RPC middleware, queue and webhook deduplication, named command
 and import helpers, transactional `outbox` coordination, and bounded logging
-and telemetry observers are implemented. The stable `/v3` module is the
+and telemetry observers are implemented. The stable `/v4` module is the
 current major. Untagged `main` is not a supported installation. Supported
 release lines are listed in the [security policy](SECURITY.md).
 
@@ -61,7 +61,7 @@ Version 3 removed the former `idempotencycommand`, `idempotencyhttp`,
 
 ## Start in five minutes
 
-Install the published v3 module:
+Install the published v4 module:
 
 ```sh
 go get github.com/faustbrian/go-idempotency/v4
