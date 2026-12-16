@@ -296,7 +296,7 @@
           "release": "not-started"
         }
       },
-      "version": "3.0.1",
+      "version": "4.0.0",
       "tag_prefix": "v",
       "owned_dependencies": [
         "github.com/faustbrian/go-clock",

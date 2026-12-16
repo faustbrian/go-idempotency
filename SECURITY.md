@@ -2,7 +2,8 @@
 
 ## Supported versions
 
-The latest published v3 patch receives security fixes. The latest v2 and v1
+The latest published v4 patch receives security fixes; v3 is superseded once
+v4 is published. The latest v2 and v1
 patches also receive fixes through the later of 2027-03-27 and the second
 stable root-module minor release after v2.0.0, the support window announced
 for the compatibility facades that v3 removes. Minor releases of any later
