@@ -15,7 +15,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/deszhou/jcs"
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 )
 
 // Limits admits encoded input/depth before transformation and checks output

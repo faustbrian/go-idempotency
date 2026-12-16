@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-idempotency/v3/idempotencytest"
+	"github.com/faustbrian/go-idempotency/v4/idempotencytest"
 )
 
 func TestClockAdvancesDeterministically(t *testing.T) {

@@ -2,6 +2,13 @@
 
 [Documentation index](README.md) · [Repository entry](../README.md)
 
+The v4 module moves to `github.com/faustbrian/go-idempotency/v4` and changes
+the published `postgres.GoMigration` result to the `go-migrations/v5` named
+type, with the same version, name, transaction mode, SQL and checksum. Replace
+`/v3` with `/v4` in idempotency imports and `go-migrations/v4` with `/v5`
+together, and run go-migrations v5 from a dedicated `*pgxpool.Pool`; ledgers
+written by v4 runners need no alignment. Nothing else in the API changes.
+
 The v3 module changes the published `postgres.GoMigration` result to the
 `go-migrations/v4` named type and removes the v1.1 compatibility facades. V2
 stays available at its original import path; consumers must migrate the

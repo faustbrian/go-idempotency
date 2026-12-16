@@ -1,6 +1,6 @@
 package postgres
 
-import migrations "github.com/faustbrian/go-migrations/v4"
+import migrations "github.com/faustbrian/go-migrations/v5"
 
 // Migration describes one reversible PostgreSQL schema change.
 type Migration struct {

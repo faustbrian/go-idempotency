@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 )
 
 func TestOwnershipContextRoundTrip(t *testing.T) {

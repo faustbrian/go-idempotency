@@ -8,12 +8,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
 )
 
-const instrumentationScope = "github.com/faustbrian/go-idempotency/v3"
+const instrumentationScope = "github.com/faustbrian/go-idempotency/v4"
 
 // ErrNilMeterProvider reports an unusable telemetry configuration.
 var ErrNilMeterProvider = errors.New("idempotencytelemetry: nil meter provider")

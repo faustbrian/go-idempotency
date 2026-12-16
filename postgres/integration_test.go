@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-idempotency/v3"
-	"github.com/faustbrian/go-idempotency/v3/idempotencytest"
+	"github.com/faustbrian/go-idempotency/v4"
+	"github.com/faustbrian/go-idempotency/v4/idempotencytest"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"

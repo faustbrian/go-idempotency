@@ -1,11 +1,11 @@
-module github.com/faustbrian/go-idempotency/v3
+module github.com/faustbrian/go-idempotency/v4
 
 go 1.27.0
 
 require (
 	github.com/deszhou/jcs v1.2.0
 	github.com/faustbrian/go-clock v1.2.1
-	github.com/faustbrian/go-migrations/v4 v4.0.1
+	github.com/faustbrian/go-migrations/v5 v5.0.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/valkey-io/valkey-go v1.0.80
 	github.com/valkey-io/valkey-go/mock v1.0.80
@@ -28,6 +28,6 @@ require (
 	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
 	go.opentelemetry.io/otel/trace v1.48.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )

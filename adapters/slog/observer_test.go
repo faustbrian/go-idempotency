@@ -8,8 +8,8 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/faustbrian/go-idempotency/v3"
-	"github.com/faustbrian/go-idempotency/v3/adapters/slog"
+	"github.com/faustbrian/go-idempotency/v4"
+	"github.com/faustbrian/go-idempotency/v4/adapters/slog"
 )
 
 func TestObserverWritesOnlyBoundedFields(t *testing.T) {

@@ -6,7 +6,7 @@ Install the public `/v3` module rather than untagged `main`; select an exact
 published tag when pinning your application dependency:
 
 ```sh
-go get github.com/faustbrian/go-idempotency/v3
+go get github.com/faustbrian/go-idempotency/v4
 ```
 
 The in-memory adapter is useful for learning the contract and deterministic
@@ -23,8 +23,8 @@ import (
 	"time"
 
 	clock "github.com/faustbrian/go-clock"
-	"github.com/faustbrian/go-idempotency/v3"
-	"github.com/faustbrian/go-idempotency/v3/memory"
+	"github.com/faustbrian/go-idempotency/v4"
+	"github.com/faustbrian/go-idempotency/v4/memory"
 )
 
 func ownerToken() (string, error) {

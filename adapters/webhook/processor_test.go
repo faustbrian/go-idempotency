@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-idempotency/v3"
-	"github.com/faustbrian/go-idempotency/v3/adapters/webhook"
-	"github.com/faustbrian/go-idempotency/v3/idempotencytest"
-	"github.com/faustbrian/go-idempotency/v3/memory"
+	"github.com/faustbrian/go-idempotency/v4"
+	"github.com/faustbrian/go-idempotency/v4/adapters/webhook"
+	"github.com/faustbrian/go-idempotency/v4/idempotencytest"
+	"github.com/faustbrian/go-idempotency/v4/memory"
 )
 
 func TestProcessorDeduplicatesProviderDelivery(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faustbrian/go-idempotency/v3"
+	"github.com/faustbrian/go-idempotency/v4"
 )
 
 func TestDecodeSnapshotRejectsOversizedRecordBeforeJSONDecode(t *testing.T) {

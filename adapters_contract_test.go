@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-idempotency/v3"
-	jsonrpc "github.com/faustbrian/go-idempotency/v3/adapters/jsonrpc"
-	webhook "github.com/faustbrian/go-idempotency/v3/adapters/webhook"
-	"github.com/faustbrian/go-idempotency/v3/memory"
+	"github.com/faustbrian/go-idempotency/v4"
+	jsonrpc "github.com/faustbrian/go-idempotency/v4/adapters/jsonrpc"
+	webhook "github.com/faustbrian/go-idempotency/v4/adapters/webhook"
+	"github.com/faustbrian/go-idempotency/v4/memory"
 )
 
 type adapterMessage struct{ payload []byte }
