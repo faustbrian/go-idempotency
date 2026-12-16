@@ -3,7 +3,7 @@ module github.com/faustbrian/go-idempotency/compatibility/ecosystem
 go 1.27.0
 
 require (
-	github.com/faustbrian/go-idempotency/v4 v4.0.0-20261216021948-9123e2c8cb8e
+	github.com/faustbrian/go-idempotency/v4 v4.0.0
 	github.com/faustbrian/go-log/v2 v2.0.3
 	github.com/faustbrian/go-migrations/v5 v5.0.0
 	github.com/faustbrian/go-postgres/v3 v3.2.1

@@ -171,8 +171,8 @@ those contracts without depending on unreleased upstream commit identities.
 `outbox/postgres.Writer` and the idempotency PostgreSQL store through their
 exact transaction method contracts.
 
-The isolated `compatibility/ecosystem` module selects v4 Idempotency, v5
-Migrations, v3 PostgreSQL, v2 Queue, v4 Telemetry, `log` and
+The isolated `compatibility/ecosystem` module selects the published v4
+Idempotency, v5 Migrations, v3 PostgreSQL, v2 Queue, v4 Telemetry, `log` and
 Outbox v2 modules together under Go 1.27 and compile-checks their public
 contracts, including the Outbox v2 PostgreSQL writer with
 `adapters/outbox.InsertAndComplete` and the published migration checksum. The
