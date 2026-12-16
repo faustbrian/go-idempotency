@@ -6,14 +6,14 @@ import (
 	"log/slog"
 	"testing"
 
-	idempotency "github.com/faustbrian/go-idempotency/v3"
-	"github.com/faustbrian/go-idempotency/v3/adapters/otel"
-	"github.com/faustbrian/go-idempotency/v3/adapters/outbox"
-	"github.com/faustbrian/go-idempotency/v3/adapters/queue"
-	"github.com/faustbrian/go-idempotency/v3/adapters/slog"
-	idempotencypostgres "github.com/faustbrian/go-idempotency/v3/postgres"
+	idempotency "github.com/faustbrian/go-idempotency/v4"
+	"github.com/faustbrian/go-idempotency/v4/adapters/otel"
+	"github.com/faustbrian/go-idempotency/v4/adapters/outbox"
+	"github.com/faustbrian/go-idempotency/v4/adapters/queue"
+	"github.com/faustbrian/go-idempotency/v4/adapters/slog"
+	idempotencypostgres "github.com/faustbrian/go-idempotency/v4/postgres"
 	log "github.com/faustbrian/go-log/v2"
-	migrations "github.com/faustbrian/go-migrations/v4"
+	migrations "github.com/faustbrian/go-migrations/v5"
 	postgres "github.com/faustbrian/go-postgres/v3"
 	queuecore "github.com/faustbrian/go-queue/v2/core"
 	telemetry "github.com/faustbrian/go-telemetry/v4"
@@ -38,7 +38,7 @@ func TestPublishedEcosystemContractsCompile(t *testing.T) {
 	_ = bindTelemetry
 	_ = runTransactionalService
 
-	// The published v3 migration must keep the ledger checksum recorded by v2
+	// The v4 migration must keep the ledger checksum recorded by v2 and v3
 	// so aligned ledgers validate without replay.
 	migration, err := bindMigration()
 	if err != nil {
