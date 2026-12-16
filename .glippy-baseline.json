@@ -1,4 +1,89 @@
 {
   "schema_version": 2,
-  "entries": []
+  "entries": [
+    {
+      "rule_id": "context/no-background",
+      "path": "adapters/command/runner.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "3666a986a4e4de79ccc43b317c4224af4c30634eca1a746bb76aa1cf3d1b5036",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "adapters/command/runner.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "608dc6a36d8a215100ac792b7147dc0651d306e93c2ad8da7578d4854e635f6e",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "adapters/http/middleware.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "6ec1398ef928465837d79e2daf404c463fb227b79e0f67fa014a91692e9e2b47",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "adapters/http/middleware.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "fd691a314b303d52e2d73fa2992f5bded24ba54d5418da6f09c7f9987de43d95",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "adapters/jsonrpc/middleware.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "6ec1398ef928465837d79e2daf404c463fb227b79e0f67fa014a91692e9e2b47",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "adapters/jsonrpc/middleware.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "5385c90ce7f6ecd874567f500315e53383652115a5f86514c9cfac40be33a1f7",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "adapters/queue/middleware.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "6ec1398ef928465837d79e2daf404c463fb227b79e0f67fa014a91692e9e2b47",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "adapters/queue/middleware.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "65a00a60d7bed74f96a60ab191ab309c8fd5bc8d7fe7555485345ddb0dce61e5",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "idempotencytest/conformance.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "9d8ec7aefe107041dd3740625b3215c9b67adf047e2664e45db138eb330bf409",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "idempotencytest/conformance.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "c0b0eafdca2e1abe37f1a8e2536fb2243d49cf87065f27cb162033b7a03f0272",
+      "count": 4
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "idempotencytest/conformance.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "f10ea810c4221b769f81f2a55877b7cde14d0df41b03c6f01599ba58da41bd98",
+      "count": 41
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "postgres/native.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "702ea8d8386f603c6d4ca3f62156ec391066d08aade2c7be611d8ad1f837cfe3",
+      "count": 1
+    }
+  ]
 }
