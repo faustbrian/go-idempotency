@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file. The format is
 based on Keep a Changelog, and releases follow Semantic Versioning after the
 public API reaches its first stable version.
 
-## Unreleased
+## 4.0.0 - 2026-12-16
 
 ### Changed
 
