@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format is
 based on Keep a Changelog, and releases follow Semantic Versioning after the
 public API reaches its first stable version.
 
+## Unreleased
+
+### Changed
+
+- Bind the non-releasable ecosystem harness to the published v4.0.0
+  module instead of a pre-release pseudo-version.
+
 ## 4.0.0 - 2026-12-16
 
 ### Changed
