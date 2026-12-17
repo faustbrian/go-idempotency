@@ -65,7 +65,6 @@ is not a correctness specification.
 - [Queue consumer middleware](queue.md) — `docs/queue.md`
 - [Five-minute quickstart](quickstart.md) — `docs/quickstart.md`
 - [Resource budgets](resource-budgets.md) — `docs/resource-budgets.md`
-- [Source documentation audit](source-documentation-audit.md) — `docs/source-documentation-audit.md`
 - [Idempotency specification decisions](specification-decisions.md) — `docs/specification-decisions.md`
 - [State machine](state-machine.md) — `docs/state-machine.md`
 - [Threat model](threat-model.md) — `docs/threat-model.md`
