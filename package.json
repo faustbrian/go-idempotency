@@ -1,11 +1,10 @@
 {
-  "name": "golib-documentation-tools",
+  "name": "go-idempotency-conformance-tools",
   "private": true,
   "engines": {
     "node": ">=22.18.0"
   },
   "devDependencies": {
-    "canonicalize": "5.1.0",
-    "cspell": "10.7.0"
+    "canonicalize": "5.1.0"
   }
 }

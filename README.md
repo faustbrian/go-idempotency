@@ -2,9 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-idempotency/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-idempotency/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-idempotency/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-risk_selected-blue)](CONTRIBUTING.md#verification)
-[![Mutation](https://img.shields.io/badge/mutation-optional_local%2Fselected_scheduled-blue)](CONTRIBUTING.md#verification)
-[![Documentation](https://img.shields.io/badge/docs-checked_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-idempotency/v4.svg)](https://pkg.go.dev/github.com/faustbrian/go-idempotency/v4)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-idempotency?sort=semver)](https://github.com/faustbrian/go-idempotency/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -100,25 +97,15 @@ Licensed under the [MIT License](LICENSE). Release history is maintained in the
 [changelog](CHANGELOG.md), and the complete guide index is in
 [docs/README.md](docs/README.md).
 
-For development, use Go 1.27.2 and `GOWORK=off go test ./...`; absent backend
-configuration causes integration tests to skip, not qualify those backends.
-`make check`/`make ci` retain the declared PostgreSQL/Valkey services for both
-catalog modules and a selected memory ownership race. Base-free checks run
-fuzz seeds/corpus, not active campaigns. See
-[contributing](CONTRIBUTING.md#verification) for explicit focused fuzzing and
-`make check-full`/release qualification.
+For development, use the Go version in `.go-version` and
+`GOWORK=off go test ./...`; absent backend configuration causes integration
+tests to skip, not qualify those backends. `scripts/check.sh` runs the same
+checks as CI for both modules; CI provides PostgreSQL and Valkey. See
+[contributing](CONTRIBUTING.md#verification) for explicit focused fuzzing.
 
 Material canonicalization, JSON-RPC, HTTP, and durable-enforcement choices are
 recorded in the [specification decision register](docs/specification-decisions.md).
-Shared construction, ownership, lifecycle, and composition expectations are in
-the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.6.1/docs/ecosystem/README.md)
-and its [Persistence and durability family](https://github.com/faustbrian/go-library-tools/blob/v1.6.1/docs/ecosystem/design-language.md#package-families-and-selection).
 
 ## Documentation navigation
 
 [Complete documentation map](docs/README.md#complete-documentation-map) · [Current source package map](docs/package-map.md)
-
-Use the [versioned ecosystem entry](https://github.com/faustbrian/go-library-tools/blob/v1.6.1/docs/ecosystem/README.md) for package
-selection. The [frozen compatibility cohort](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/compatibility-sets.md)
-is separate from current package releases and unpublished source changes.
-Adopting them does not silently update that cohort.
