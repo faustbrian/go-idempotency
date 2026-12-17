@@ -32,11 +32,6 @@ removed: the published Webhook v3 adapter still binds Idempotency v1, so it
 cannot share this graph until Webhook adopts Idempotency v4.
 This internal harness change does not release a new Idempotency module.
 
-From the repository root, `make check` runs bounded checks across both catalog
-modules, retaining their declared PostgreSQL and Valkey service prerequisites;
-`make check-full` selects original full qualification. To exercise just the
-public interface harness directly, run `GOWORK=off go test ./...` from this
-directory. It remains non-releasable.
-Shared
-construction, ownership, lifecycle, and composition expectations are in the
-versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.3.0/docs/ecosystem/README.md).
+From the repository root, `scripts/check.sh` runs the same checks as CI across
+both modules. To exercise just the public interface harness directly, run
+`GOWORK=off go test ./...` from this directory. It remains non-releasable.

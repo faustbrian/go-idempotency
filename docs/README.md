@@ -1,6 +1,6 @@
 # Documentation
 
-[Repository entry](../README.md) · [Versioned ecosystem](https://github.com/faustbrian/go-library-tools/blob/v1.6.1/docs/ecosystem/README.md)
+[Repository entry](../README.md)
 
 - [Specification decisions](specification-decisions.md): authoritative source,
   conformance, compatibility, and reconsideration choices.

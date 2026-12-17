@@ -35,9 +35,8 @@ observable evidence; the machine-complete bindings are in
 - Durable ownership, expiry, crash recovery, and fencing are package policy.
   They do not establish exactly-once execution.
 
-Run `make conformance` for focused Go evidence and maintained-peer JCS
-comparison. Ordinary checks validate the local decision register without
-upstream fetches; `make specification-check-online` or `make check-full`
-selects canonical online source and errata verification for full qualification.
+CI runs the conformance tests with the rest of the test suite and compares
+the canonical output with a maintained JavaScript JCS peer
+(`scripts/check-jcs-differential.mjs`).
 Reviewed monitoring changes and their decision applicability are preserved in
 the append-only [upstream authority review history](upstream-reviews.md).
